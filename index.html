@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="hi-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Best Price A5 Signage</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Arimo:wght@400;700&family=Carlito:wght@400;700&family=Noto+Sans+Devanagari:wght@400;700&family=Sahitya:wght@400;700&display=swap">
+<style>
+:root { --maroon:#87170d; --cream:#ffd8a8; --ink:#241512; --line:#d9cbc3; --soft:#6b5750; }
+* { box-sizing:border-box; }
+body { margin:0; background:#f6f1ed; color:var(--ink); font:16px/1.45 Calibri,Carlito,"Noto Sans Devanagari",sans-serif; }
+main { max-width:1240px; margin:0 auto; padding:24px 20px 48px; display:grid; grid-template-columns:340px minmax(0,1fr); gap:32px; align-items:start; }
+h1 { font-size:26px; line-height:1.15; margin:0 0 18px; color:var(--maroon); }
+label, legend { display:block; font-weight:700; margin:0 0 5px; padding:0; }
+label small { font-weight:400; color:var(--soft); font-size:14px; }
+.field { margin-bottom:16px; }
+input[type=text] { width:100%; min-height:46px; padding:8px 12px; font:inherit; font-size:18px; color:inherit; background:#fff; border:1px solid #a8948b; border-radius:6px; }
+input:focus-visible, button:focus-visible { outline:3px solid #d98b2b; outline-offset:2px; }
+.prices { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+.check { display:flex; gap:10px; align-items:flex-start; font-weight:400; margin:4px 0 18px; }
+.check input { width:20px; height:20px; margin:1px 0 0; flex:none; accent-color:var(--maroon); }
+.hint { margin:5px 0 0; font-size:14px; color:var(--soft); }
+.msg { margin:0 0 14px; padding:0; list-style:none; }
+.msg li { background:#fff; border:1px solid #c2372a; color:#8d1c12; border-radius:6px; padding:8px 11px; margin-bottom:8px; font-size:15px; }
+.msg li.note { border-color:#c58a2c; color:#6e4708; }
+button { font:inherit; font-weight:700; min-height:46px; padding:8px 14px; border-radius:6px; cursor:pointer; border:1px solid var(--maroon); background:#fff; color:var(--maroon); }
+button.primary { width:100%; background:var(--maroon); color:#fff; margin-bottom:10px; font-size:18px; }
+button:disabled { opacity:.45; cursor:not-allowed; }
+.two { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+.sheets { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr)); gap:24px; }
+.sheets h2 { font-size:17px; margin:0 0 7px; }
+svg.sign { display:block; width:100%; height:auto; background:#fff; }
+svg.sign text { fill:#000; white-space:pre; }
+details { margin-top:20px; font-size:15px; }
+summary { cursor:pointer; font-weight:700; }
+details li { margin-bottom:4px; }
+@media (max-width:820px) { main { grid-template-columns:minmax(0,1fr); gap:24px; padding:18px 16px 40px; } }
+
+@page { size:210mm 148mm; margin:0; }
+@media print {
+  html, body { background:#fff; margin:0; }
+  main { display:block; max-width:none; padding:0; margin:0; }
+  .panel, .sheets h2 { display:none !important; }
+  .sheets { display:block; }
+  .sheet { width:210mm; height:147.8mm; overflow:hidden; break-inside:avoid; }
+  .sheet svg { width:210mm; height:148mm; background:none; }
+  body.p-en .sheet.hi, body.p-hi .sheet.en { display:none; }
+  body.p-both .sheet.en { break-after:page; }
+  body.nobg .bg { display:none; }
+  * { print-color-adjust:exact; -webkit-print-color-adjust:exact; }
+}
+</style>
+</head>
+<body class="nobg p-both">
+<main>
+<form class="panel" id="form" autocomplete="off">
+  <h1>Best Price A5 Signage</h1>
+  <div class="field">
+    <label for="name">Product name (English)</label>
+    <input type="text" id="name" value="COTTON SAREE" maxlength="60">
+  </div>
+  <div class="field">
+    <label for="hname">Product name (Hindi)</label>
+    <input type="text" id="hname" lang="hi" maxlength="60">
+    <p class="hint">English likhte hi apne aap aata hai. Galat lage to yahin sudhaar lein.</p>
+  </div>
+  <div class="field prices">
+    <div><label for="from">Price ₹</label><input type="text" id="from" inputmode="numeric" maxlength="7" value="275"></div>
+    <div><label for="to">Se ₹ tak <small>(optional)</small></label><input type="text" id="to" inputmode="numeric" maxlength="7" value="499"></div>
+  </div>
+  <p class="hint" style="margin:-8px 0 16px">Doosra price khaali chhodein to "ONWARDS / से" aayega.</p>
+  <div class="field">
+    <label for="size">Size / Age / USP <small>(optional)</small></label>
+    <input type="text" id="size" maxlength="50" placeholder="SIZE- M">
+  </div>
+  <label class="check"><input type="checkbox" id="pre" checked><span>Chhape hue BEST PRICE paper par print karna hai (background print nahi hoga)</span></label>
+  <ul class="msg" id="msg" aria-live="polite"></ul>
+  <button type="submit" class="primary" id="both">Dono print karein</button>
+  <div class="two">
+    <button type="button" id="pen">Sirf English</button>
+    <button type="button" id="phi">Sirf Hindi</button>
+  </div>
+  <details>
+    <summary>Print ki setting aur niyam</summary>
+    <ul>
+      <li>Paper size A5, Landscape, Scale 100%, Margins None.</li>
+      <li>PDF chahiye to printer ki jagah "Save as PDF" chunein.</li>
+      <li>Sirf W.P. wale products ke liye.</li>
+      <li>Product name, size, age aur USP ke alawa kuch na likhein.</li>
+      <li>TEX, HOS ya koi short form na likhein.</li>
+    </ul>
+  </details>
+</form>
+<section class="sheets" aria-label="Preview">
+  <div class="sheet en"><h2>English</h2><svg class="sign" id="en" viewBox="0 0 595.25 419.5" role="img" aria-label="English signage"></svg></div>
+  <div class="sheet hi"><h2>Hindi</h2><svg class="sign" id="hi" viewBox="0 0 595.25 419.5" role="img" aria-label="Hindi signage"></svg></div>
+</section>
+</main>
+<script>
+// Saari position aur size (point me) original PPTX se li gayi hain.
+const CAL='Calibri,Carlito,sans-serif', ARI='Arial,Arimo,sans-serif',
+      APA='Aparajita,Sahitya,"Noto Serif Devanagari",serif', DEV='Mangal,"Nirmala UI","Noto Sans Devanagari",sans-serif';
+const CX=297.3, MAXW=552;
+// "से" — original sign ka fixed shabd, outline ke roop me (100 unit = 1 em)
+const SE='M-0.29,-50.78L74.22,-50.78 74.22,-45.9 64.06,-45.9 64.06,-6.84C64.06,-5.79 64.55,-4.88 65.53,-4.1 66.5,-3.32 67.64,-2.93 68.95,-2.93L68.95,0 46.48,0 46.48,-2.93C47.79,-2.93 48.93,-3.3 49.9,-4.03 50.88,-4.76 51.37,-5.7 51.37,-6.84L51.37,-20.02C49.54,-18.98 47.59,-18.46 45.51,-18.46 42.77,-18.46 40.17,-19.14 37.7,-20.51L38.67,-25.39C40.62,-24.28 42.9,-23.73 45.51,-23.73 47.49,-23.73 49.45,-24.28 51.37,-25.39L51.37,-45.9 21.19,-45.9C26.04,-44.66 29.84,-42.68 32.59,-39.97 35.34,-37.25 36.72,-34.02 36.72,-30.27 36.72,-26.37 35.16,-23.08 32.03,-20.41 28.91,-17.74 24.71,-16.02 19.43,-15.23 21.22,-13.09 23.1,-11.23 25.07,-9.67 27.04,-8.11 28.65,-7.32 29.88,-7.32 32.45,-7.32 34.41,-8.14 35.74,-9.77L38.67,-7.81C34.24,-2.6 29.69,0 25,0 20.64,0 16.24,-2.6 11.82,-7.81 7.94,-12.4 4.2,-15.33 0.59,-16.6L1.66,-19.92C4.17,-19.08 6.9,-18.65 9.86,-18.65 14.06,-18.65 17.47,-19.83 20.09,-22.19 22.71,-24.55 24.02,-27.67 24.02,-31.54 24.02,-35.71 22.46,-39.14 19.34,-41.85 16.21,-44.55 12.43,-45.9 8.01,-45.9L-0.29,-45.9zM22.56,-74.22L36.23,-74.22C38.6,-74.22 40.88,-73.24 43.06,-71.29L57.22,-58.59C59.41,-56.64 61.2,-55.66 62.6,-55.66L64.55,-55.66 64.55,-52.73 52.83,-52.73C51.01,-52.73 49.05,-53.71 46.97,-55.66L33.3,-68.36C31.9,-69.66 29.62,-70.31 26.46,-70.31L22.56,-70.31z';
+
+// English -> Hindi: naya shabd jodna ho to isi list me "WORD:हिंदी" likh dein.
+const DICT=Object.fromEntries(`COTTON:कॉटन|SILK:सिल्क|FANCY:फैंसी|SAREE:साड़ी|SAREES:साड़ियां|SARI:साड़ी|T-SHIRT:टी-शर्ट|T-SHIRTS:टी-शर्ट|TSHIRT:टी-शर्ट|SHIRT:शर्ट|SHIRTS:शर्ट|PANT:पैंट|PANTS:पैंट|TROUSER:ट्राउज़र|TROUSERS:ट्राउज़र|JEANS:जींस|KURTA:कुर्ता|KURTAS:कुर्ते|KURTI:कुर्ती|KURTIS:कुर्तियां|PAJAMA:पजामा|PYJAMA:पजामा|SUIT:सूट|SUITS:सूट|SALWAR:सलवार|DUPATTA:दुपट्टा|LEHENGA:लहंगा|LEHNGA:लहंगा|CHUNRI:चुनरी|BLOUSE:ब्लाउज़|PETTICOAT:पेटीकोट|LEGGING:लेगिंग|LEGGINGS:लेगिंग्स|PLAZO:प्लाज़ो|PALAZZO:प्लाज़ो|SKIRT:स्कर्ट|TOP:टॉप|TOPS:टॉप्स|FROCK:फ्रॉक|GOWN:गाउन|DRESS:ड्रेस|DRESSES:ड्रेस|MATERIAL:मटेरियल|NIGHTY:नाइटी|NIGHT:नाइट|WEAR:वियर|SET:सेट|SETS:सेट|JACKET:जैकेट|JACKETS:जैकेट|SWEATER:स्वेटर|SWEATERS:स्वेटर|SWEATSHIRT:स्वेटशर्ट|HOODIE:हुडी|COAT:कोट|BLAZER:ब्लेज़र|SHAWL:शॉल|SHAWLS:शॉल|STOLE:स्टोल|CARDIGAN:कार्डिगन|MUFFLER:मफलर|CAP:कैप|THERMAL:थर्मल|INNER:इनर|VEST:बनियान|BRIEF:ब्रीफ|BRA:ब्रा|PANTY:पैंटी|SOCKS:मोज़े|HANDKERCHIEF:रूमाल|TOWEL:तौलिया|TOWELS:तौलिए|BEDSHEET:बेडशीट|BEDSHEETS:बेडशीट|BED:बेड|SHEET:शीट|BLANKET:कंबल|BLANKETS:कंबल|QUILT:रजाई|COMFORTER:कम्फर्टर|CURTAIN:पर्दा|CURTAINS:पर्दे|PILLOW:तकिया|COVER:कवर|MAT:मैट|CARPET:कालीन|DHOTI:धोती|LUNGI:लुंगी|GAMCHA:गमछा|SHERWANI:शेरवानी|WAISTCOAT:वेस्टकोट|SHORTS:शॉर्ट्स|SHORT:शॉर्ट|BERMUDA:बरमूडा|CAPRI:कैप्री|LOWER:लोअर|TRACK:ट्रैक|TRACKSUIT:ट्रैकसूट|JOGGER:जॉगर|CARGO:कार्गो|DENIM:डेनिम|LINEN:लिनेन|WOOLLEN:ऊनी|WOOLEN:ऊनी|RAYON:रेयॉन|GEORGETTE:जॉर्जेट|CHIFFON:शिफॉन|CREPE:क्रेप|SATIN:साटन|VELVET:वेलवेट|NET:नेट|LYCRA:लाइक्रा|POLYESTER:पॉलिएस्टर|KHADI:खादी|BANARASI:बनारसी|KANJIVARAM:कांजीवरम|CHANDERI:चंदेरी|BANDHANI:बांधनी|CHIKAN:चिकन|ORGANZA:ऑर्गेंज़ा|PRINTED:प्रिंटेड|PRINT:प्रिंट|PLAIN:प्लेन|CHECK:चेक|CHECKS:चेक्स|STRIPED:धारीदार|EMBROIDERED:कढ़ाईदार|EMBROIDERY:कढ़ाई|DESIGNER:डिज़ाइनर|PARTY:पार्टी|WEDDING:वेडिंग|BRIDAL:ब्राइडल|CASUAL:कैज़ुअल|FORMAL:फॉर्मल|DAILY:डेली|LADIES:लेडीज़|GENTS:जेंट्स|MENS:मेन्स|MEN:मेन|WOMEN:वीमेन|WOMENS:वीमेन्स|KIDS:किड्स|BOYS:बॉयज़|GIRLS:गर्ल्स|BABY:बेबी|HALF:हाफ|FULL:फुल|SLEEVE:स्लीव|SLEEVES:स्लीव|ROUND:राउंड|NECK:नेक|POLO:पोलो|COLLAR:कॉलर|WINTER:विंटर|SUMMER:समर|DOUBLE:डबल|SINGLE:सिंगल|UNSTITCHED:अनस्टिच्ड|STITCHED:स्टिच्ड|READYMADE:रेडीमेड|FABRIC:फैब्रिक|PIECE:पीस|WITH:के साथ|AND:और|SCHOOL:स्कूल|BAG:बैग|UNIFORM:यूनिफॉर्म|INDO:इंडो|WESTERN:वेस्टर्न|ETHNIC:एथनिक|HEAVY:हेवी|SOFT:सॉफ्ट|NEW:न्यू|TIE:टाई|BELT:बेल्ट|RAINCOAT:रेनकोट|TIGHTS:टाइट्स|INNERWEAR:इनरवियर|NIGHTWEAR:नाइटवियर|WORK:वर्क`.split('|').map(s=>s.split(':')));
+DICT['&']='और';
+
+const $=id=>document.getElementById(id), NS='http://www.w3.org/2000/svg';
+let hindiManual=false, unknown=[];
+
+function toHindi(s){
+  unknown=[];
+  return s.toUpperCase().replace(/\bT[ -]?SHIRT(S?)\b/g,'T-SHIRT').split(/\s+/).filter(Boolean).map(w=>{
+    if(DICT[w]) return DICT[w];
+    if(/^[^A-Z]*$/.test(w)) return w;
+    const p=w.split(/([-\/])/);
+    if(p.length>1 && p.every(x=>DICT[x]||/^[^A-Z]*$/.test(x))) return p.map(x=>DICT[x]||x).join('');
+    unknown.push(w); return w;
+  }).join(' ');
+}
+function el(svg,tag,attrs,txt){ const e=document.createElementNS(NS,tag); for(const k in attrs) e.setAttribute(k,attrs[k]); if(txt!=null) e.textContent=txt; svg.appendChild(e); return e; }
+function text(svg,s,x,y,size,fam,weight,anchor){ return el(svg,'text',{x,y,'font-size':size,'font-family':fam,'font-weight':weight,'text-anchor':anchor||'start'},s); }
+
+// Ek line jo zyada lambi ho to hi chhoti hoti hai. Lauta: size badla ya nahi.
+function fitted(svg,s,y,size,fam,weight){
+  const t=text(svg,s,CX,y,size,fam,weight,'middle'), w=t.getComputedTextLength();
+  if(w>MAXW){ t.setAttribute('font-size',size*MAXW/w); return true; }
+  return false;
+}
+// parts: [text,size,weight] | number (gap) | 'dash' | 'se'
+function priceLine(svg,parts,y){
+  const g=el(svg,'g',{}); let x=0;
+  for(const p of parts){
+    if(typeof p==='number') x+=p;
+    else if(p==='dash'){ el(g,'rect',{x:x+13,y:-13,width:14.2,height:4.4}); x+=40; }
+    else if(p==='se'){ el(g,'path',{d:SE,transform:`translate(${x} 0) scale(.8)`}); x+=56.6; }
+    else { x+=text(g,p[0],x,0,p[1],ARI,p[2]).getComputedTextLength(); }
+  }
+  const k=Math.min(1,MAXW/x);
+  g.setAttribute('transform',`translate(${CX-x*k/2} ${y}) scale(${k})`);
+  return k<1;
+}
+function draw(lang,d){
+  const svg=$(lang), hi=lang==='hi'; svg.replaceChildren();
+  el(svg,'image',{class:'bg',href:'best-price-bg.jpg',x:0,y:0,width:595.25,height:419.5,preserveAspectRatio:'none'});
+  let small=false;
+  if(d.name) small=hi?fitted(svg,d.name,164.2,70,APA,400):fitted(svg,d.name,169.2,50,CAL,400);
+  if(d.size) small=fitted(svg,`(${d.size})`,hi?203.7:212.1,20,CAL+',"Nirmala UI","Noto Sans Devanagari"',700)||small;
+  if(d.from){
+    const R='₹';
+    if(d.to){
+      small=(d.from.length>3
+        ? priceLine(svg,[[R,70,700],12,[d.from,140,700],'dash',[R,25,700],9.4,[d.to,50,700]],352.1)
+        : priceLine(svg,[[R,80,700],12,[d.from,160,700],'dash',[R,30,700],9.4,[d.to,60,700]],351.4))||small;
+    } else {
+      small=(hi
+        ? priceLine(svg,[[R,80,700],12,[d.from,160,700],12,'se'],352.6)
+        : priceLine(svg,[[R,60,700],13.8,[d.from,120,700],11.4,['ONWARDS',40,400]],359.9))||small;
+    }
+  }
+  if(hi){ text(svg,'*',534.6,399.9,9,CAL,700); text(svg,'शर्ते लागू',539.1,399.2,9,DEV,700); }
+  else text(svg,'*CONDITIONS APPLY',497.3,399.9,9,CAL,700);
+  return small;
+}
+function hasFont(f){
+  const c=document.createElement('canvas').getContext('2d'), s='कॉटन साड़ी';
+  return ['monospace','serif'].every(b=>{ c.font=`70px ${b}`; const a=c.measureText(s).width; c.font=`70px "${f}",${b}`; return Math.abs(c.measureText(s).width-a)>.5; });
+}
+const aparajita=hasFont('Aparajita');
+
+function update(){
+  const v=id=>$(id).value.trim().replace(/\s+/g,' ');
+  const name=v('name').toUpperCase();
+  if(!hindiManual) $('hname').value=toHindi(name);
+  const hname=v('hname'), size=v('size').replace(/^\(|\)$/g,'').toUpperCase(), from=v('from'), to=v('to');
+  const sEn=draw('en',{name,size,from,to}), sHi=draw('hi',{name:hname,size,from,to});
+
+  const stop=[], note=[]; let hiStop=false, enStop=false;
+  if(!name){ enStop=true; stop.push('English product name likhein.'); }
+  if(!hname){ hiStop=true; if(name) stop.push('Hindi product name likhein.'); }
+  if(/[A-Za-z]/.test(hname)){ hiStop=true; stop.push('Hindi me nahi mila: '+(hname.match(/[A-Za-z][A-Za-z'\-]*/g)||[]).join(', ')+'. Hindi box me yeh shabd Hindi me likhein.'); }
+  if(!from) { enStop=hiStop=true; stop.push('Price likhein.'); }
+  if(from&&to&&+to<=+from){ enStop=hiStop=true; stop.push('Doosra price pehle price se zyada hona chahiye.'); }
+  const bad=(name+' '+hname+' '+size).match(/\b(TEX|HOS)\b/i);
+  if(bad){ enStop=hiStop=true; stop.push(bad[0].toUpperCase()+' likhna mana hai.'); }
+  if(sEn||sHi) note.push('Text lamba hai, isliye font tay size se chhota ho gaya hai.');
+  if(!aparajita) note.push('Is device me Aparajita font nahi hai, Hindi naam milte-julte font me dikhega. Windows me: Settings > System > Optional features > "Devanagari Supplemental Fonts" install karke browser dobara kholein.');
+  $('msg').replaceChildren(...[...stop.map(t=>[t,'']),...note.map(t=>[t,'note'])].map(([t,c])=>{ const li=document.createElement('li'); li.textContent=t; li.className=c; return li; }));
+  $('pen').disabled=enStop; $('phi').disabled=hiStop; $('both').disabled=enStop||hiStop;
+}
+function doPrint(which){ document.body.className=(($('pre').checked)?'nobg ':'')+'p-'+which; window.print(); }
+
+$('name').addEventListener('input',()=>{ hindiManual=false; update(); });
+$('hname').addEventListener('input',()=>{ hindiManual=$('hname').value.trim()!==''; if(hindiManual) update(); });
+$('hname').addEventListener('blur',update);
+for(const id of ['from','to']) $(id).addEventListener('input',e=>{ e.target.value=e.target.value.replace(/\D/g,'').replace(/^0+/,''); update(); });
+$('size').addEventListener('input',update);
+$('pre').addEventListener('change',()=>document.body.classList.toggle('nobg',$('pre').checked));
+$('form').addEventListener('submit',e=>{ e.preventDefault(); if(!$('both').disabled) doPrint('both'); });
+$('pen').onclick=()=>doPrint('en'); $('phi').onclick=()=>doPrint('hi');
+
+update();
+// Web fonts aane ke baad naap dobara
+Promise.allSettled([['400 50px Carlito','A'],['700 20px Carlito','A'],['400 40px Arimo','A'],['700 99px Arimo','₹1'],['400 70px Sahitya','क'],['700 9px "Noto Sans Devanagari"','क']].map(a=>document.fonts.load(...a))).then(update);
+</script>
+</body>
+</html>
